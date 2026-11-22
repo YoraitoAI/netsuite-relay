@@ -7,3 +7,7 @@ NetSuite only sends a login back to an `https://` address. yoraito-sync runs on 
 - **What it doesn't do:** it holds no secrets, calls no server and loads nothing else. The login uses PKCE, so a code seen here is useless without the verifier, which never leaves the user's computer.
 
 The source of truth is `spike/relay/netsuite.html` in yoraito-sync. Keep this `index.html` identical to it.
+
+## Yoraito Core
+
+Reuse the OAuth state and PKCE patterns from `yoraito_core.oauth` and the NetSuite connector behaviour in `yoraito_core.connectors.netsuite` at `7f1ef75`. Keep this a static relay that never sees ledger data. See `yoraito-core/docs/ADOPTION.md` and `docs/GENERICITY.md`.
